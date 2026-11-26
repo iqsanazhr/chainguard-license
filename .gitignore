@@ -1,0 +1,32 @@
+# Python virtual environment & bytecode caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node.js / Vite frontend dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Secrets, private keys & runtime local state (auto-regenerated on startup)
+.env
+*.pem
+data/keys/
+data/ledger.json
+data/ledger_clean_backup.json
+data/audit_events.json
+client_app/client_license_state.json
+client_app/cli_utility_license_state.json
+client_app/vault_notes.enc.json
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
