@@ -787,7 +787,11 @@ APP_HTML = """<!doctype html>
 """
 
 
-def run_desktop_app(server_url: str, client_port: int = DEFAULT_CLIENT_PORT) -> None:
+def run_desktop_app(
+    server_url: str,
+    client_port: int = DEFAULT_CLIENT_PORT,
+    no_window: bool = False,
+) -> None:
     client = ChainGuardClient(server_url=server_url)
     session: dict[str, Any] = {
         "unlocked": False,
@@ -949,6 +953,17 @@ def run_desktop_app(server_url: str, client_port: int = DEFAULT_CLIENT_PORT) -> 
     print(f"  Device SHA-256   : {client.device_hash}")
     print(f"  Local UI Endpoint: {app_url}", flush=True)
 
+    if no_window:
+        print(f"  Status           : Headless UI server ready at {app_url}", flush=True)
+        try:
+            server_thread.join()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+        return
+
     try:
         import webview
 
@@ -1023,9 +1038,10 @@ if __name__ == "__main__":
     parser.add_argument("--server", default=DEFAULT_SERVER_URL, help="ChainGuard API base URL")
     parser.add_argument("--port", type=int, default=DEFAULT_CLIENT_PORT, help="Local client app port")
     parser.add_argument("--cli", action="store_true", help="Jalankan dalam mode CLI terminal")
+    parser.add_argument("--no-window", action="store_true", help="Jalankan local UI server tanpa popup window")
     parser.add_argument("--key", default=None, help="License key (khusus mode --cli)")
     args = parser.parse_args()
 
     if args.cli:
         sys.exit(run_cli(server_url=args.server, key=args.key))
-    run_desktop_app(server_url=args.server, client_port=args.port)
+    run_desktop_app(server_url=args.server, client_port=args.port, no_window=args.no_window)

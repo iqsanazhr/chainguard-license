@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo-cg.svg" alt="ChainGuard License Logo" width="88" height="88" />
+
 # ChainGuard License
 
 **Sistem Lisensi Perangkat Lunak & Aktivasi Anti-Crack Berbasis Blockchain (`Ed25519` + `SHA-256` PoW)**

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cgBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="100%" stop-color="#1C1917"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm Editorial Rounded Square -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#cgBg)" stroke="#44403C" stroke-width="2"/>
+  <!-- Inner subtle architectural hairline -->
+  <rect x="14" y="14" width="100" height="100" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Monogram CG -->
+  <text x="64" y="79" text-anchor="middle" fill="#FAFAF9"
+        font-family="ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace"
+        font-size="48" font-weight="700" letter-spacing="-2">CG</text>
+  <!-- Emerald Verification Accent Dot & Baseline -->
+  <rect x="44" y="92" width="40" height="3.5" rx="1.75" fill="#10B981"/>
+  <circle cx="98" cy="30" r="6" fill="#10B981"/>
+  <circle cx="98" cy="30" r="10" fill="#10B981" fill-opacity="0.2"/>
+</svg>
