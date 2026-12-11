@@ -31,8 +31,9 @@ desktop.ini
 *.bak
 *.swp
 
-# Recorded demo videos (large binary files)
+# Recorded demo videos & local academic reports (large binary files)
 demo_videos/
 video_edit/
+report/
 
 
